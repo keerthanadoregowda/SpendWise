@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #e2e8f0;
+  --chart-grid: #e2e8f0;
+}
+.dark {
+  --tooltip-bg: #111936;
+  --tooltip-border: #25315D;
+  --chart-grid: #1f2a52;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 text-slate-800 font-sans antialiased transition-colors duration-200; }
+  .dark body { @apply bg-ink-900 text-slate-200; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-colors duration-200; }
+  .dark .card { @apply border-ink-700 bg-ink-800 shadow-none; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60; }
+  .btn-primary { @apply btn bg-gradient-to-r from-brand-500 to-violet-500 text-white shadow-glow hover:brightness-110 active:scale-[.98]; }
+  .btn-ghost { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-100; }
+  .dark .btn-ghost { @apply border-ink-600 bg-ink-800 text-slate-200 hover:bg-ink-700; }
+  .btn-danger { @apply btn bg-rose-500 text-white hover:bg-rose-600; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25; }
+  .dark .input { @apply border-ink-600 bg-ink-900 text-slate-100 placeholder:text-slate-500; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .dark .label { @apply text-slate-400; }
+  .muted { @apply text-slate-500; }
+  .dark .muted { @apply text-slate-400; }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up .35s ease-out both; }

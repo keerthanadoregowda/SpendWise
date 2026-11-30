@@ -1,0 +1,32 @@
+.env
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+*.db
+.pytest_cache/
+.DS_Store
+
+# Environment and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.coverage
+htmlcov/
+
+# Frontend
+coverage/
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.bak
+
+# IDE and OS
+.vscode/
+.idea/
+Thumbs.db

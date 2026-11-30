@@ -1,0 +1,51 @@
+# Render Blueprint for SpendWise (PostgreSQL + FastAPI Docker Web Service + React Static Site)
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: spendwise-db
+    databaseName: spendwise
+    user: spendwise
+    plan: free
+
+services:
+  - type: web
+    name: spendwise-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: spendwise-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: CORS_ORIGINS
+        # Update with your deployed frontend URL if Render appends a suffix to spendwise-web
+        value: https://spendwise-web.onrender.com
+      - key: SEED_DEMO
+        value: "true"
+      - key: DEMO_EMAIL
+        value: demo@spendwise.app
+      - key: DEMO_PASSWORD
+        generateValue: true
+
+  - type: web
+    name: spendwise-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        # Set to your deployed spendwise-api Render URL (e.g. https://spendwise-api.onrender.com)
+        value: https://spendwise-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
